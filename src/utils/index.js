@@ -6,5 +6,6 @@ export { getPoolListByStateVars } from "./getPoolListByStateVars";
 export { getCountOfDecimals } from "./getCountOfDecimals";
 export { getCurrentVpByNormalized } from "./getCurrentVpByNormalized";
 export { getFarmingAPY } from "./getFarmingAPY";
+export { formatAPY } from "./formatAPY";
 export { getDailyLPEmissions } from "./getDailyLPEmissions";
 export { default as Decimal } from "./Decimal";
