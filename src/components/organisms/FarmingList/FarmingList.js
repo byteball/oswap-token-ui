@@ -8,7 +8,7 @@ import { Button, Spin } from "components/atoms";
 import { LPDepositModal } from "components/organisms";
 import { selectPools, selectSettings, selectStateVars, selectStateVarsLoading, selectTokenInfo } from "store/slices/agentSlice";
 import { selectExchangeRates, selectWalletAddress } from "store/slices/settingsSlice";
-import { getFarmingAPY } from "utils";
+import { formatAPY, getFarmingAPY } from "utils";
 
 import { selectWalletBalance } from "store/slices/userWalletSlice";
 
@@ -151,7 +151,7 @@ export const FarmingList = () => {
                       </Button>
                     </td>
 
-                    <td className="px-3 py-4 text-sm text-gray-500 whitespace-nowrap">{receives_emissions && !total_locked ? <span>&infin;</span> : `${Number(apy).toLocaleString()}%`}</td>
+                    <td className="px-3 py-4 text-sm text-gray-500 whitespace-nowrap">{receives_emissions && !total_locked ? <span>&infin;</span> : formatAPY(apy)}</td>
 
                     <td className="px-3 py-4 text-sm text-gray-500 whitespace-nowrap">
                       {total_locked ? (
