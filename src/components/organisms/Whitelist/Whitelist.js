@@ -14,7 +14,7 @@ import { selectExchangeRates, selectWalletAddress } from "store/slices/settingsS
 
 import { ListOfVotersModal } from "../ListOfVotersModal/ListOfVotersModal";
 
-import { generateLink, getCurrentVpByNormalized, getFarmingAPY } from "utils";
+import { formatAPY, generateLink, getCurrentVpByNormalized, getFarmingAPY } from "utils";
 import appConfig from "appConfig";
 
 const POOLS_PER_PAGE = 5;
@@ -194,7 +194,7 @@ const PoolViewItem = ({ address, symbol, asset, decimals: pool_decimals, waiting
 
           {status === "WHITELISTED" && (
             <div>
-              <b>APY:</b> {APY}%
+              <b>APY:</b> {formatAPY(APY)}
             </div>
           )}
         </div>

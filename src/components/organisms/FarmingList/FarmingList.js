@@ -8,7 +8,7 @@ import { Button, Spin } from "components/atoms";
 import { LPDepositModal } from "components/organisms";
 import { selectPools, selectSettings, selectStateVars, selectStateVarsLoading, selectTokenInfo } from "store/slices/agentSlice";
 import { selectExchangeRates, selectWalletAddress } from "store/slices/settingsSlice";
-import { getFarmingAPY } from "utils";
+import { formatAPY, formatUSD, getFarmingAPY } from "utils";
 
 import { selectWalletBalance } from "store/slices/userWalletSlice";
 
@@ -56,7 +56,7 @@ export const FarmingList = () => {
 
       const totalLockedUsd = total_lp_tokens * lp_price_usd;
 
-      poolsWithAPY[index].total_locked_usd = +Number(totalLockedUsd).toFixed(0);
+      poolsWithAPY[index].total_locked_usd = totalLockedUsd;
       poolsWithAPY[index].total_locked = +Number(total_lp_tokens).toFixed(pool_decimals);
 
       if (walletAddress) {
@@ -151,7 +151,7 @@ export const FarmingList = () => {
                       </Button>
                     </td>
 
-                    <td className="px-3 py-4 text-sm text-gray-500 whitespace-nowrap">{receives_emissions && !total_locked ? <span>&infin;</span> : `${Number(apy).toLocaleString()}%`}</td>
+                    <td className="px-3 py-4 text-sm text-gray-500 whitespace-nowrap">{receives_emissions && !total_locked ? <span>&infin;</span> : formatAPY(apy)}</td>
 
                     <td className="px-3 py-4 text-sm text-gray-500 whitespace-nowrap">
                       {total_locked ? (
@@ -164,7 +164,7 @@ export const FarmingList = () => {
                             </span>
                           }
                         >
-                          <span className="border-b border-gray-500 border-dotted">${total_locked_usd.toLocaleString()}</span>
+                          <span className="border-b border-gray-500 border-dotted">{formatUSD(total_locked_usd)}</span>
                         </Tooltip>
                       ) : (
                         "-"

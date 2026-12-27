@@ -11,7 +11,7 @@ import { QRButton } from "components/molecules";
 import { selectPools, selectSettings, selectStateVars, selectStateVarsLoading, selectTokenInfo, selectUserData } from "store/slices/agentSlice";
 import { selectExchangeRates, selectWalletAddress } from "store/slices/settingsSlice";
 
-import { generateLink, getCurrentPrice } from "utils";
+import { formatAPY, generateLink, getCurrentPrice } from "utils";
 import { getAppreciationState } from "utils/getExchangeResult";
 
 import appConfig from "appConfig";
@@ -166,7 +166,7 @@ export const MyFarmingList = () => {
 
                 {APY ? (
                   <Tooltip placement="right" trigger={["hover"]} overlay={<span>≈${+my_daily_reward_usd.toPrecision(4)} / day</span>}>
-                    <span> APY: {Number(APY).toLocaleString()}%</span>
+                    <span> APY: {formatAPY(APY)}</span>
                   </Tooltip>
                 ) : null}
               </div>
