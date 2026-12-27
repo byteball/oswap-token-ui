@@ -63,7 +63,7 @@ export const FarmingList = () => {
         const wallet_balance = walletBalance?.[asset]?.total || 0;
 
         poolsWithAPY[index].wallet_balance = +Number(wallet_balance / 10 ** pool_decimals).toFixed(pool_decimals);
-        poolsWithAPY[index].wallet_balance_usd = Number((wallet_balance / 10 ** pool_decimals) * lp_price_usd).toFixed(4);
+        poolsWithAPY[index].wallet_balance_usd = (wallet_balance / 10 ** pool_decimals) * lp_price_usd;
       }
     });
 
@@ -183,7 +183,7 @@ export const FarmingList = () => {
                               </span>
                             }
                           >
-                            <span className="border-b border-gray-500 border-dotted">${Number(wallet_balance_usd).toLocaleString()}</span>
+                            <span className="border-b border-gray-500 border-dotted">{formatUSD(wallet_balance_usd)}</span>
                           </Tooltip>
                         ) : (
                           "-"
